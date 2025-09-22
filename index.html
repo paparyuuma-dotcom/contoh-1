@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALLPAYMENT RYUUMA</title>
+  <style>
+    /* Background emas + animasi hujan bintang */
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #FFD700, #8B7500);
+      color: #fff;
+      font-family: "Trebuchet MS", sans-serif;
+      overflow: hidden;
+    }
+
+    /* Efek teks utama */
+    h1 {
+      text-align: center;
+      font-size: 3em;
+      margin-top: 20px;
+      color: gold;
+      text-shadow: 0 0 15px #FFD700, 0 0 30px #FFA500, 0 0 50px #FFFF00;
+      position: relative;
+      animation: glowText 3s infinite alternate;
+    }
+
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px #FFD700; }
+      to { text-shadow: 0 0 30px #FFA500, 0 0 60px #FFFF00; }
+    }
+
+    h1::before, h1::after {
+      content: "✦";
+      margin: 0 15px;
+      color: gold;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.2em;
+      margin-top: -10px;
+      color: #FFD700;
+      text-shadow: 0 0 10px #FFA500;
+    }
+
+    /* Kotak utama dengan border rantai emas */
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 25px;
+      border: 6px solid gold;
+      border-radius: 25px;
+      background: rgba(0, 0, 0, 0.5);
+      position: relative;
+      box-shadow: 0 0 25px gold;
+      overflow: hidden;
+    }
+
+    /* Rantai emas dekorasi */
+    .chain {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: url('https://files.catbox.moe/8xw3mi.png') no-repeat center;
+      background-size: contain;
+      animation: floatChain 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 15px gold);
+      pointer-events: none;
+    }
+    .chain.top-left { top: -20px; left: -20px; }
+    .chain.top-right { top: -20px; right: -20px; }
+    .chain.bottom-left { bottom: -20px; left: -20px; }
+    .chain.bottom-right { bottom: -20px; right: -20px; }
+
+    @keyframes floatChain {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(15px); }
+    }
+
+    /* Isi */
+    .section {
+      margin: 25px 0;
+    }
+
+    .section h3 {
+      text-align: center;
+      font-size: 1.5em;
+      margin-bottom: 15px;
+      color: gold;
+      text-shadow: 0 0 15px #FFD700;
+    }
+
+    /* QRIS kotak bermahkota */
+    .qris-box {
+      border: 3px solid gold;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(255, 215, 0, 0.08);
+      box-shadow: 0 0 25px gold;
+      position: relative;
+    }
+
+    .qris-box::before {
+      content: "👑";
+      font-size: 1.8em;
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: gold;
+      text-shadow: 0 0 15px #FFD700;
+    }
+
+    .qris-box img {
+      width: 180px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 0 20px gold;
+    }
+
+    .qris-box img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Dana */
+    .dana-box {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: #FFD700;
+      text-shadow: 0 0 10px #FFA500;
+    }
+
+    .copy-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 12px;
+      background: gold;
+      color: black;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 15px gold;
+      transition: 0.3s;
+    }
+    .copy-btn:hover {
+      background: #FFA500;
+      color: #fff;
+    }
+
+    /* List fee */
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    ul li {
+      flex: 1 1 40%;
+      margin: 8px;
+      font-size: 1.1em;
+      color: #FFD700;
+      text-shadow: 0 0 12px #FFA500;
+    }
+
+    /* Hujan bintang */
+    .star {
+      position: absolute;
+      top: -10px;
+      background: gold;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh); opacity: 0; }
+    }
+
+    /* Efek petir naga emas */
+    .flash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://files.catbox.moe/dcxgh2.png') center no-repeat;
+      background-size: cover;
+      opacity: 0;
+      pointer-events: none;
+      animation: flashDragon 10s infinite;
+    }
+
+    @keyframes flashDragon {
+      0%, 95%, 100% { opacity: 0; }
+      96% { opacity: 1; }
+      97% { opacity: 0.8; }
+      98% { opacity: 1; }
+      99% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>RYUUMA VAN ASHVYR</h1>
+  <h2>KINK ASHVYR</h2>
+
+  <div class="container">
+    <!-- Rantai emas -->
+    <div class="chain top-left"></div>
+    <div class="chain top-right"></div>
+    <div class="chain bottom-left"></div>
+    <div class="chain bottom-right"></div>
+
+    <div class="section">
+      <h3>QRIS</h3>
+      <div class="qris-box">
+        <a href="https://wa.me/p/31389360454044682/6285187505482" target="_blank">
+          <img src="https://files.catbox.moe/nh45yl.jpg" alt="QRIS">
+        </a>
+      </div>
+    </div>
+
+    <div class="section dana-box">
+      <div>DANA: <span id="dana">085706645429</span></div>
+      <div class="copy-btn" onclick="copyDana()">Salin</div>
+    </div>
+
+    <div class="section">
+      <h3>LIST FEE</h3>
+      <ul>
+        <li>• Fee 1%</li>
+        <li>• Fee 2%</li>
+        <li>• Fee 3%</li>
+        <li>• Fee 4%</li>
+        <li>• Fee 5%</li>
+        <li>• Fee 6%</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Hujan bintang -->
+  <script>
+    function createStar() {
+      const star = document.createElement("div");
+      star.className = "star";
+      document.body.appendChild(star);
+      const size = Math.random() * 3 + 2;
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      star.style.left = Math.random() * window.innerWidth + "px";
+      star.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+      setTimeout(() => star.remove(), 6000);
+    }
+    setInterval(createStar, 100);
+
+    function copyDana() {
+      const dana = document.getElementById("dana").innerText;
+      navigator.clipboard.writeText(dana).then(() => {
+        alert("Nomor DANA berhasil disalin: " + dana);
+      });
+    }
+  </script>
+
+  <!-- Efek naga emas -->
+  <div class="flash"></div>
+</body>
+</html>
